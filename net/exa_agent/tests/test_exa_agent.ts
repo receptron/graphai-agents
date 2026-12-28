@@ -4,8 +4,8 @@ import assert from "node:assert";
 import { defaultTestContext } from "graphai";
 import exaAgentInfo from "../src/exa_agent";
 
-const KEY_NAMES = ["EXA_API_KEY", "EXASEARCH_API_KEY"];
-const savedKeys = KEY_NAMES.map((name) => ({ name, value: process.env[name] }));
+const ENV_NAMES = ["EXA_API_KEY", "EXASEARCH_API_KEY", "EXA_BASE_URL"];
+const savedEnv = ENV_NAMES.map((name) => ({ name, value: process.env[name] }));
 
 const PAGE = { id: "1", title: "Tokyo", url: "https://example.com/tokyo" };
 
@@ -14,11 +14,11 @@ const search = (params: Record<string, unknown>, namedInputs: Record<string, unk
 
 beforeEach(() => {
   reset();
-  KEY_NAMES.forEach((name) => delete process.env[name]);
+  ENV_NAMES.forEach((name) => delete process.env[name]);
 });
 
 afterEach(() => {
-  savedKeys.forEach(({ name, value }) => {
+  savedEnv.forEach(({ name, value }) => {
     if (value === undefined) {
       delete process.env[name];
     } else {
@@ -58,7 +58,7 @@ test("the inputs win over the parameters", async () => {
 const keyCases = [
   { name: "params before config", params: { apiKey: "params" }, config: { apiKey: "config" }, env: { EXASEARCH_API_KEY: "old" }, expected: "params" },
   { name: "config before the environment", params: {}, config: { apiKey: "config" }, env: { EXASEARCH_API_KEY: "old" }, expected: "config" },
-  { name: "EXASEARCH_API_KEY", params: {}, config: {}, env: { EXASEARCH_API_KEY: "old" }, expected: "old" },
+  { name: "EXASEARCH_API_KEY before EXA_API_KEY", params: {}, config: {}, env: { EXASEARCH_API_KEY: "old", EXA_API_KEY: "new" }, expected: "old" },
   { name: "EXA_API_KEY", params: {}, config: {}, env: { EXA_API_KEY: "new" }, expected: "new" },
 ];
 
