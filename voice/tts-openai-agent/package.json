@@ -23,7 +23,9 @@
   "author": "receptron team",
   "license": "MIT",
   "devDependencies": {},
-  "dependencies": {},
+  "dependencies": {
+    "openai": "^7.20.0"
+  },
   "types": "./lib/index.d.ts",
   "directories": {
     "lib": "lib"

@@ -34,6 +34,7 @@
     "@graphai/shell_utilty_agent": "^0.1.2",
     "@graphai/vanilla": "^2.0.12",
     "@graphai/vanilla_node_agents": "^2.0.4",
+    "dotenv": "^18.0.10",
     "graphai": "^2.0.18"
   }
 }

@@ -4,6 +4,7 @@
   "description": "",
   "scripts": {
     "test": "yarn workspaces run test",
+    "test:dependencies": "node --import tsx --test test/test_declared_dependencies.ts",
     "build": "yarn workspaces run build",
     "lint": "yarn workspaces run eslint",
     "typecheck": "yarn workspaces run typecheck",

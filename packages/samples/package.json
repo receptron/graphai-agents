@@ -28,5 +28,12 @@
   },
   "homepage": "https://github.com/receptron/graphai-agents#readme",
   "devDependencies": {},
-  "dependencies": {}
+  "dependencies": {
+    "@graphai/openai_agent": "^2.1.0",
+    "@graphai/pdf2text_agent": "^0.2.2",
+    "@graphai/prompts": "^0.0.2",
+    "@graphai/vanilla_node_agents": "^2.0.4",
+    "dotenv": "^18.0.10",
+    "graphai": "^2.0.18"
+  }
 }
