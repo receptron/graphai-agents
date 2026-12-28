@@ -1,6 +1,9 @@
-name: Update Build
+name: Generated files
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
@@ -9,46 +12,24 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  generated-files:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    strategy:
-      matrix:
-        node-version: [24.x]
     steps:
     - uses: actions/checkout@v6
-    - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v6
       with:
-        node-version: ${{ matrix.node-version }}
+        persist-credentials: false
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24.x
         cache: 'yarn'
-    - run: yarn install
-    - run: yarn run build
-    - run: yarn run doc
-    - run: yarn run monoRepoAgentDoc
-    - run: yarn run format
-    - run: |
-        cd prompts/prompts/
-        yarn run create
-    - run: |
-        git config user.name "GitHub Actions Bot"
-        git config user.email "<>"
-        git add packages/*/lib/* net/*/lib/* prompts/*/lib/*
-        git add docs/agentDocs/
-    - name: Commit 
+    - run: yarn install --frozen-lockfile
+    - run: yarn run test:docPaths
+    - run: yarn run generate
+    - name: Check that the committed files are up to date
       run: |
-        if [ $(git diff --name-only --cached | wc -l) != 0 ]; then
-          git commit -m "Update lib or docs" packages/*/lib/ net/*/lib/ prompts/*/lib/* docs
-          git push origin main
-        else
-          echo "No change on lib"
-        fi
-    - name: Commit 
-      run: |
-        if [ $(git diff | wc -l) != 0 ]; then
-          git commit -m "format" .
-          git push origin main
-        else
-          echo "No change format"
+        if [ -n "$(git status --porcelain)" ]; then
+          git status --short
+          git diff
+          echo "::error::Generated files are out of date. Run 'yarn generate' and commit the result."
+          exit 1
         fi

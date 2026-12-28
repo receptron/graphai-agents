@@ -19,4 +19,4 @@ npm create -s  graphai-agent@latest
 - Create an agent in a suitable dir.
 - After completing the implementation, update packages/agents/
 - It will be included in the meta package @graphai/extra-agents
-
+- Run `yarn generate` and commit the result. It rebuilds `lib`, the package READMEs and `docs/agentDocs`; CI fails when they are out of date.
