@@ -28,7 +28,8 @@ export const exaAgent: AgentFunction<ExaSearchParams, ExaSearchResponse, ExaSear
   };
 
   try {
-    const exa = new Exa(apiKey);
+    // exa-js 2 reads only EXA_API_KEY; existing setups may still use the name that exa-js 1 read.
+    const exa = new Exa(apiKey || process.env.EXASEARCH_API_KEY);
     const basicResults = await (search_args?.text ? exa.searchAndContents(query, search_args) : exa.search(query, { contents: false, ...search_args }));
     return basicResults.results.map((item) => {
       return {

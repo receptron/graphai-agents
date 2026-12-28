@@ -16,7 +16,8 @@ const exaAgent = async ({ params, namedInputs, config }) => {
         ...params,
     };
     try {
-        const exa = new exa_js_1.default(apiKey);
+        // exa-js 2 reads only EXA_API_KEY; existing setups may still use the name that exa-js 1 read.
+        const exa = new exa_js_1.default(apiKey || process.env.EXASEARCH_API_KEY);
         const basicResults = await (search_args?.text ? exa.searchAndContents(query, search_args) : exa.search(query, { contents: false, ...search_args }));
         return basicResults.results.map((item) => {
             return {
