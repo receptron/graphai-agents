@@ -28,6 +28,7 @@
   "homepage": "https://github.com/receptron/graphai-agents#readme",
   "devDependencies": {},
   "dependencies": {
-    "@opendocsg/pdf2md": "^0.3.6"
+    "@opendocsg/pdf2md": "^0.3.6",
+    "unpdf": "^1.9.1"
   }
 }

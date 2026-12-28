@@ -27,7 +27,9 @@
   "author": "isamu arimoto",
   "license": "MIT",
   "devDependencies": {},
-  "dependencies": {},
+  "dependencies": {
+    "axios": "^1.23.0"
+  },
   "types": "./lib/index.d.ts",
   "directories": {
     "lib": "lib"
