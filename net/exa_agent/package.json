@@ -28,7 +28,7 @@
   "homepage": "https://github.com/receptron/graphai-agents#readme",
   "devDependencies": {},
   "dependencies": {
-    "exa-js": "^1.8.27"
+    "exa-js": "^2.31.0"
   },
   "types": "./lib/index.d.ts",
   "directories": {

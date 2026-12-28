@@ -28,13 +28,14 @@ export const exaAgent: AgentFunction<ExaSearchParams, ExaSearchResponse, ExaSear
   };
 
   try {
-    const exa = new Exa(apiKey);
-    const basicResults = await (search_args?.text ? exa.searchAndContents(query, search_args) : exa.search(query, search_args));
+    // exa-js 2 reads only EXA_API_KEY; existing setups may still use the name that exa-js 1 read.
+    const exa = new Exa(apiKey || process.env.EXASEARCH_API_KEY);
+    const basicResults = await (search_args?.text ? exa.searchAndContents(query, search_args) : exa.search(query, { contents: false, ...search_args }));
     return basicResults.results.map((item) => {
       return {
         title: item.title,
         link: item.url,
-        snippet: item.text,
+        snippet: "text" in item ? item.text : undefined,
       };
     });
   } catch (error) {
