@@ -10,6 +10,9 @@
     "doc": "yarn workspaces run doc",
     "format": "yarn workspaces run format",
     "monoRepoAgentDoc": "npx tsx src/monoRepoAgentDocs.ts",
+    "normalizeDocPaths": "npx tsx src/normalizeDocPaths.ts",
+    "test:docPaths": "npx tsx --test test/test_doc_paths.ts",
+    "generate": "yarn workspace @graphai/prompts run create && yarn run format && yarn run build && yarn run doc && yarn run monoRepoAgentDoc && yarn run normalizeDocPaths",
     "knip": "knip"
   },
   "private": true,
@@ -58,6 +61,7 @@
     "tsc-alias": "^1.9.12",
     "tsconfig-paths": "^4.2.0",
     "tslib": "^2.9.1",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   },
