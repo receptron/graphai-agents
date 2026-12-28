@@ -59,6 +59,7 @@
     "tsc-alias": "^1.9.12",
     "tsconfig-paths": "^4.2.0",
     "tslib": "^2.9.1",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   },

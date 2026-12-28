@@ -6,7 +6,10 @@ import path from "node:path";
 import { undeclaredImports, type Manifest } from "../src/declaredDependencies";
 
 const repoRoot = path.resolve(__dirname, "..");
-const NOT_PUBLISHED = ["packages/samples"];
+const STANDALONE = ["packages/agent_generator", "packages/samples"];
+
+// An application that uses agents already has graphai. Standalone packages have no such application.
+const providedByApplication = (directory: string): string[] => (STANDALONE.includes(directory) ? [] : ["graphai"]);
 
 const readManifest = (directory: string): Manifest => JSON.parse(readFileSync(path.join(repoRoot, directory, "package.json"), "utf8"));
 
@@ -15,7 +18,7 @@ const publishedPackages = (): string[] =>
     .split("\n")
     .filter((file) => file !== "")
     .map((file) => path.posix.dirname(file))
-    .filter((directory) => !NOT_PUBLISHED.includes(directory) && !readManifest(directory).private && existsSync(path.join(repoRoot, directory, "src")));
+    .filter((directory) => !readManifest(directory).private && existsSync(path.join(repoRoot, directory, "src")));
 
 const builtFiles = (directory: string): string[] => {
   const lib = path.join(repoRoot, directory, "lib");
@@ -30,7 +33,7 @@ test("every package declares what its build imports", () => {
   assert.ok(packages.length > 0);
   const missing = packages.flatMap((directory) => {
     const manifest = readManifest(directory);
-    const names = builtFiles(directory).flatMap((file) => undeclaredImports(readFileSync(file, "utf8"), manifest));
+    const names = builtFiles(directory).flatMap((file) => undeclaredImports(readFileSync(file, "utf8"), manifest, providedByApplication(directory)));
     return [...new Set(names)].map((name) => `${directory}: ${name}`);
   });
   assert.deepStrictEqual(missing, []);
@@ -43,7 +46,8 @@ test("undeclared packages are reported once, by package name", () => {
 
 test("declared, built-in, relative and application-provided modules are not reported", () => {
   const source = 'require("axios"); require("vue"); require("fs"); require("fs/promises"); require("node:path"); require("./x"); require("graphai/lib/y");';
-  assert.deepStrictEqual(undeclaredImports(source, { dependencies: { axios: "^1" }, peerDependencies: { vue: "^3" } }), []);
+  assert.deepStrictEqual(undeclaredImports(source, { dependencies: { axios: "^1" }, peerDependencies: { vue: "^3" } }, ["graphai"]), []);
+  assert.deepStrictEqual(undeclaredImports('require("graphai")', {}), ["graphai"]);
 });
 
 test("a module name inside a string or a comment is not an import", () => {
