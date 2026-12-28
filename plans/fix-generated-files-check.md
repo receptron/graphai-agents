@@ -13,4 +13,6 @@
 
 ## Not chosen
 
-Letting the workflow push to `main` by adding `github-actions` to the branch restriction. It would keep commits that no pull request has checked.
+Letting the workflow push to `main`. The branch protection would have to list `github-actions` twice: as an account that may push, and as one that may skip the pull request. It would keep commits that no pull request has checked.
+
+Detecting leftovers. `tsc` never deletes its old output, so files of a removed agent stay until someone deletes them.

@@ -14,7 +14,7 @@ yarn build      # Build all packages
 yarn eslint     # Run ESLint across all workspaces
 yarn format     # Format all packages
 yarn doc        # Generate documentation
-yarn generate   # Rebuild lib, READMEs and docs/agentDocs; commit the result (CI checks it)
+yarn generate   # Rebuild lib, READMEs and docs/agentDocs; commit the result (CI checks it, except leftovers of removed agents)
 ```
 
 ## Architecture

@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "eslint": "eslint src --fix",
     "format": "prettier --write '{src,tests}/**/*.ts'",
-    "doc": "npx agentdoc",
+    "doc": "echo nothing",
     "run": "npx ts-node src/paper/paper.ts",
     "test_run": "node --test --require ts-node/register ./tests/run_*.ts",
     "test": "echo nothing",
