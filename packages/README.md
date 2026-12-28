@@ -19,6 +19,12 @@ nameを変更。このnameは、npmとして公開時の名前になるので、
   "name": "@{org}/{name}_agent",
 ```
 
+scriptsのdocを変更。テンプレート自身のREADMEは作らない設定になっているため、変更しないとREADMEが生成されない。
+
+```
+    "doc": "npx agentdoc",
+```
+
 ### ファイル名の変更
 
 templateからagentのファイル名に変更する
