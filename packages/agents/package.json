@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "eslint": "eslint",
     "doc": "npx agentdoc",
-    "examplesDoc": "npx ts-node  -r tsconfig-paths/register tests/graphai/examples.ts",
+    "examplesDoc": "tsx tests/graphai/examples.ts",
     "format": "prettier --write '{src,tests,samples}/**/*.ts'",
     "test": "echo nothing",
     "b": "yarn run format && yarn run eslint && yarn run build"
